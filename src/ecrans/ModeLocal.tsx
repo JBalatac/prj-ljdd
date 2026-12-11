@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { CONSEILS, MOTS, parLettre } from '../data/dictionnaire'
 import { calculerPoints, cleNom, melanger, nouvelId } from '../game/logique'
 import type { Definition, Joueur, MancheJouee, Mot } from '../game/types'
@@ -82,7 +82,12 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
 
   // ─── Configuration des joueurs ───
   function demarrer() {
-    const noms = saisie.map((s, i) => s.trim() || `Joueur ${i + 1}`)
+    // Les lignes laissées vides sont ignorées : pas de « Joueur 4 » fantôme.
+    const noms = saisie.map((s) => s.trim()).filter((s) => s !== '')
+    if (noms.length < MIN) {
+      setErreur(`Il faut au moins ${MIN} prénoms pour jouer (${noms.length} saisi${noms.length > 1 ? 's' : ''}).`)
+      return
+    }
     const cles = noms.map(cleNom)
     const doublon = noms.find((_, i) => cles.indexOf(cles[i]) !== i)
     if (doublon) {
@@ -212,7 +217,7 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
           <Ecran>
             {entete('Configuration')}
             <h2>Les joueurs</h2>
-            <p className="sm mt6 mb14">De 3 à 10 joueurs. Idéalement 5 ou 6.</p>
+            <p className="sm mt6 mb14">De 3 à 10 joueurs. Idéalement 5 ou 6. Les lignes vides sont ignorées.</p>
             <div className="filet"></div>
             {saisie.map((s, i) => (
               <div key={i} className="j-item">
@@ -221,7 +226,7 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
                   type="text"
                   value={s}
                   maxLength={20}
-                  placeholder={`Joueur ${i + 1}`}
+                  placeholder={i < MIN ? 'Prénom' : 'Prénom (facultatif)'}
                   onChange={(e) => setSaisie(saisie.map((x, k) => (k === i ? e.target.value : x)))}
                 />
                 {saisie.length > MIN && (
@@ -559,7 +564,7 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
 }
 
 // ─── Feuilletage du dictionnaire ───
-function EcranDico({ entete, exclus, choisi, valider }: { entete: ReactNode; exclus: string[]; choisi: Mot | null; valider: (m: Mot) => void }) {
+export function EcranDico({ entete, exclus, choisi, valider }: { entete: ReactNode; exclus: string[]; choisi: Mot | null; valider: (m: Mot) => void }) {
   const [version, setVersion] = useState(0) // force le recalcul après réinitialisation
   const pages = useMemo(() => {
     const deja = motsJoues()
@@ -570,6 +575,19 @@ function EcranDico({ entete, exclus, choisi, valider }: { entete: ReactNode; exc
   const [sel, setSel] = useState<Mot | null>(choisi)
   const page = pages.find(([l]) => l === lettre) ?? pages[0]
   const restants = pages.reduce((n, [, t]) => n + t.length, 0)
+  const liste = useRef<HTMLDivElement>(null)
+  // Amène le mot choisi (au hasard ou à la main) dans la zone visible.
+  useEffect(() => {
+    if (!sel || !liste.current) return
+    const el = [...liste.current.querySelectorAll<HTMLElement>('[data-mot]')].find((e) => e.dataset.mot === sel.mot)
+    // On ne fait défiler que la liste, pas toute la page.
+    if (el) {
+      const boite = liste.current.getBoundingClientRect()
+      const r = el.getBoundingClientRect()
+      liste.current.scrollTop += r.top - boite.top - (boite.height - r.height) / 2
+    }
+    document.querySelector<HTMLElement>('.lettres .lettre.sel')?.scrollIntoView({ block: 'nearest', inline: 'center' })
+  }, [sel, lettre])
 
   if (restants === 0) {
     return (
@@ -591,7 +609,8 @@ function EcranDico({ entete, exclus, choisi, valider }: { entete: ReactNode; exc
       <h2>Choisissez un mot</h2>
       <div className="dico-wrap mt12">
         <p className="page-lbl">
-          Lettre {page[0]}, {restants} mots jamais joués
+          Lettre {page[0]} : {page[1].length.toLocaleString('fr-FR')} mots ({restants.toLocaleString('fr-FR')} jamais joués au
+          total)
         </p>
         <div className="lettres">
           {pages.map(([l]) => (
@@ -601,14 +620,18 @@ function EcranDico({ entete, exclus, choisi, valider }: { entete: ReactNode; exc
           ))}
         </div>
       </div>
-      <div className="dico-scroll">
-        {page[1].map((x) => (
-          <div key={x.mot} className={'dico-entry' + (sel?.mot === x.mot ? ' sel' : '')} onClick={() => setSel(x)}>
-            <span className="d-mot">{x.mot}</span>
-            <span className="d-nat">{x.nature}</span>
-            <div className="d-def">{x.definition}</div>
-          </div>
-        ))}
+      <p className="sm mt8">Touchez un mot pour lire sa définition.</p>
+      <div className="dico-scroll" ref={liste}>
+        {page[1].map((x) => {
+          const actif = sel?.mot === x.mot
+          return (
+            <div key={x.mot} data-mot={x.mot} className={'dico-entry' + (actif ? ' sel' : '')} onClick={() => setSel(actif ? null : x)}>
+              <span className="d-mot">{x.mot}</span>
+              <span className="d-nat">{x.nature}</span>
+              {actif && <div className="d-def">{x.definition}</div>}
+            </div>
+          )
+        })}
       </div>
       <div className="spacer"></div>
       <button

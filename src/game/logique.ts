@@ -45,7 +45,8 @@ export function cleNom(nom: string): string {
 
 /** Première lettre sans accent, en majuscule (É → E). */
 export function lettreDe(mot: string): string {
-  return mot.normalize('NFD').replace(/[̀-ͯ]/g, '').charAt(0).toUpperCase()
+  const l = mot.normalize('NFD').replace(/[̀-ͯ]/g, '').charAt(0).toUpperCase()
+  return l === 'Œ' ? 'O' : l === 'Æ' ? 'A' : l
 }
 
 export function pluriel(n: number, mot: string): string {

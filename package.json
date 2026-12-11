@@ -12,6 +12,7 @@
   "dependencies": {
     "@fontsource/figtree": "^5.3.1",
     "@fontsource/young-serif": "^5.3.1",
+    "firebase": "^13.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite-plugin-pwa": "^2.0.0"
