@@ -50,6 +50,16 @@ export function ContenuRegles() {
       <div className="regle-tip">
         Maître : choisissez un mot dont la vraie définition paraît absurde, les joueurs auront tendance à l’écarter.
       </div>
+      <p className="credits">
+        Définitions tirées du{' '}
+        <a href="https://fr.wiktionary.org/" target="_blank" rel="noopener noreferrer">Wiktionnaire</a>{' '}
+        (licence{' '}
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener noreferrer">
+          CC BY-SA 4.0
+        </a>
+        ), parfois raccourcies. Mots choisis à l’aide des fréquences de{' '}
+        <a href="https://github.com/rspeer/wordfreq" target="_blank" rel="noopener noreferrer">wordfreq</a> (CC BY-SA 4.0).
+      </p>
     </>
   )
 }

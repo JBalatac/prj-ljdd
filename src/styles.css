@@ -311,3 +311,7 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--encre) }
 .liens { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px }
 .liens button { background: none; border: none; cursor: pointer; font-size: 15px; font-weight: 600; color: var(--encre); padding: 8px 2px; text-decoration: underline; text-decoration-color: var(--ligne); text-underline-offset: 4px }
 .liens button:hover { text-decoration-color: var(--encre) }
+
+/* Crédits Wiktionnaire */
+.credits { margin-top: 18px; font-size: 13px; line-height: 1.5; color: var(--gris) }
+.credits a { color: var(--encre) }

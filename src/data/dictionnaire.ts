@@ -26,4 +26,7 @@ export const CONSEILS: Record<string, string> = {
   'v.t.': 'Commencez par : « Soumettre à l’action de… » ou « Rendre… »',
   'v.i.': 'Commencez par : « Se dit du fait de… » ou « Action de… »',
   'n.': 'Commencez par : « Personne qui… » ou « Celui qui… »',
+  'v.': 'Commencez par un verbe : « Rendre… », « Mettre en… » ou « Se livrer à… »',
+  'adv.': 'Décrivez une manière : « D’une façon… » ou « Avec… »',
+  'interj.': 'Décrivez l’usage : « Exclamation marquant… » ou « Cri pour… »',
 }
