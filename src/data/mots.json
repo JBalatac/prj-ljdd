@@ -1,0 +1,372 @@
+[
+ {
+  "mot": "Aboulie",
+  "nature": "n.f.",
+  "definition": "Affaiblissement ou abolition de la volonté rendant le sujet incapable de se décider."
+ },
+ {
+  "mot": "Abscons",
+  "nature": "adj.",
+  "definition": "Difficile à comprendre ; obscur, abstrus, réservé à quelques initiés."
+ },
+ {
+  "mot": "Afféterie",
+  "nature": "n.f.",
+  "definition": "Manière affectée, recherchée et maniérée dans le maintien ou le langage."
+ },
+ {
+  "mot": "Alacrité",
+  "nature": "n.f.",
+  "definition": "Vivacité joyeuse, entrain vif et spontané dans les actes ou les paroles."
+ },
+ {
+  "mot": "Algarade",
+  "nature": "n.f.",
+  "definition": "Brusque attaque verbale, querelle soudaine et vive contre quelqu'un."
+ },
+ {
+  "mot": "Ambages",
+  "nature": "n.f.pl.",
+  "definition": "Détours dans le discours pour éviter d'aller droit au but ; circonlocutions."
+ },
+ {
+  "mot": "Anicroche",
+  "nature": "n.f.",
+  "definition": "Petite difficulté imprévue qui accroche et retarde."
+ },
+ {
+  "mot": "Aporie",
+  "nature": "n.f.",
+  "definition": "Difficulté logique insoluble ; impasse de la pensée face à une contradiction."
+ },
+ {
+  "mot": "Appétence",
+  "nature": "n.f.",
+  "definition": "Tendance instinctive vers ce qui peut satisfaire un besoin organique ou psychique."
+ },
+ {
+  "mot": "Aquilin",
+  "nature": "adj.",
+  "definition": "Se dit d'un nez recourbé en bec d'aigle, allongé et busqué."
+ },
+ {
+  "mot": "Atonie",
+  "nature": "n.f.",
+  "definition": "Manque de tonus, état de faiblesse et d'inertie physique ou morale."
+ },
+ {
+  "mot": "Atrabile",
+  "nature": "n.f.",
+  "definition": "Ancienne humeur noire supposée sécrétée par les reins, cause de mélancolie."
+ },
+ {
+  "mot": "Baguenaude",
+  "nature": "n.f.",
+  "definition": "Promenade sans but précis ; flânerie oisive d'un lieu à un autre."
+ },
+ {
+  "mot": "Bilieux",
+  "nature": "adj.",
+  "definition": "Sujet à la bile ; d'un caractère irascible et sombre, enclin à la mauvaise humeur."
+ },
+ {
+  "mot": "Bisquer",
+  "nature": "v.i.",
+  "definition": "Éprouver du dépit, de la contrariété suite à un affront ou une déception."
+ },
+ {
+  "mot": "Blandices",
+  "nature": "n.f.pl.",
+  "definition": "Flatteries, cajoleries destinées à séduire ou à amadouer quelqu'un."
+ },
+ {
+  "mot": "Boustrophédon",
+  "nature": "n.m.",
+  "definition": "Écriture dont les lignes se lisent alternativement de gauche à droite puis de droite à gauche."
+ },
+ {
+  "mot": "Bélître",
+  "nature": "n.m.",
+  "definition": "Homme de rien, individu méprisable et sans valeur."
+ },
+ {
+  "mot": "Calembredaine",
+  "nature": "n.f.",
+  "definition": "Propos extravagant et absurde ; sottise, plaisanterie niaise."
+ },
+ {
+  "mot": "Captieux",
+  "nature": "adj.",
+  "definition": "Qui cherche à tromper par des raisonnements spécieux et des apparences trompeuses."
+ },
+ {
+  "mot": "Cauteleux",
+  "nature": "adj.",
+  "definition": "Qui agit avec une prudence rusée et hypocrite ; qui manifeste de la méfiance sournoise."
+ },
+ {
+  "mot": "Circonlocution",
+  "nature": "n.f.",
+  "definition": "Façon d'exprimer une idée en utilisant plus de mots qu'il n'en faudrait."
+ },
+ {
+  "mot": "Commination",
+  "nature": "n.f.",
+  "definition": "Menace solennelle de punition divine ou terrestre ; avertissement menaçant."
+ },
+ {
+  "mot": "Compendium",
+  "nature": "n.m.",
+  "definition": "Abrégé, résumé succinct qui contient l'essentiel d'un sujet."
+ },
+ {
+  "mot": "Conventicule",
+  "nature": "n.m.",
+  "definition": "Réunion secrète et clandestine, souvent à caractère religieux ou politique."
+ },
+ {
+  "mot": "Damasquiner",
+  "nature": "v.t.",
+  "definition": "Incruster de l'or ou de l'argent dans du fer pour former des ornements décoratifs."
+ },
+ {
+  "mot": "Décrépitude",
+  "nature": "n.f.",
+  "definition": "État d'affaiblissement extrême dû à la vieillesse ou au délabrement."
+ },
+ {
+  "mot": "Empyrée",
+  "nature": "n.m.",
+  "definition": "Dans la cosmologie ancienne, sphère suprême du ciel, demeure de Dieu et des bienheureux."
+ },
+ {
+  "mot": "Ergotage",
+  "nature": "n.m.",
+  "definition": "Action de chicaner, de disputer sur des vétilles avec obstination."
+ },
+ {
+  "mot": "Eschatologie",
+  "nature": "n.f.",
+  "definition": "Ensemble des doctrines relatives aux fins dernières de l'homme et du monde."
+ },
+ {
+  "mot": "Faconde",
+  "nature": "n.f.",
+  "definition": "Facilité à parler avec abondance et vivacité ; loquacité souvent persuasive."
+ },
+ {
+  "mot": "Fallacieux",
+  "nature": "adj.",
+  "definition": "Trompeur, qui induit en erreur par des apparences mensongères."
+ },
+ {
+  "mot": "Flagornerie",
+  "nature": "n.f.",
+  "definition": "Flatterie basse et servile destinée à obtenir des faveurs par la louange excessive."
+ },
+ {
+  "mot": "Frasque",
+  "nature": "n.f.",
+  "definition": "Écart de conduite, acte extravagant et blâmable."
+ },
+ {
+  "mot": "Fébrilité",
+  "nature": "n.f.",
+  "definition": "État d'agitation intense, d'excitation fiévreuse proche de la nervosité."
+ },
+ {
+  "mot": "Félonie",
+  "nature": "n.f.",
+  "definition": "Trahison du vassal envers son seigneur ; déloyauté grave, acte de traîtrise."
+ },
+ {
+  "mot": "Galimatias",
+  "nature": "n.m.",
+  "definition": "Discours embrouillé et confus dont on ne comprend pas le sens ; charabia ampoulé."
+ },
+ {
+  "mot": "Garrulité",
+  "nature": "n.f.",
+  "definition": "Tendance à parler beaucoup et de façon intarissable ; bavardage incessant."
+ },
+ {
+  "mot": "Glossolalie",
+  "nature": "n.f.",
+  "definition": "Phénomène consistant à émettre des sons sans signification lexicale connue."
+ },
+ {
+  "mot": "Grivoiserie",
+  "nature": "n.f.",
+  "definition": "Caractère de ce qui est grivois ; propos d'une gauloiserie légère mais audacieuse."
+ },
+ {
+  "mot": "Gustation",
+  "nature": "n.f.",
+  "definition": "Sens permettant de percevoir les saveurs par l'intermédiaire des papilles gustatives."
+ },
+ {
+  "mot": "Histrion",
+  "nature": "n.m.",
+  "definition": "Acteur comique bas dans l'Antiquité ; par ext., personne au comportement bouffon."
+ },
+ {
+  "mot": "Idiolecte",
+  "nature": "n.m.",
+  "definition": "Ensemble des habitudes linguistiques propres à un individu particulier."
+ },
+ {
+  "mot": "Impécunieux",
+  "nature": "adj.",
+  "definition": "Qui manque d'argent, qui est dans la gêne ; sans ressources pécuniaires."
+ },
+ {
+  "mot": "Itératif",
+  "nature": "adj.",
+  "definition": "Qui exprime la répétition d'une action ; renouvelé plusieurs fois."
+ },
+ {
+  "mot": "Jactance",
+  "nature": "n.f.",
+  "definition": "Disposition à se vanter, à parler de soi avec ostentation et excès de fierté."
+ },
+ {
+  "mot": "Jonglerie",
+  "nature": "n.f.",
+  "definition": "Art du jongleur ; manipulation adroite destinée à tromper l'esprit."
+ },
+ {
+  "mot": "Logomachie",
+  "nature": "n.f.",
+  "definition": "Dispute portant sur les mots plutôt que sur les idées."
+ },
+ {
+  "mot": "Lucifuge",
+  "nature": "adj.",
+  "definition": "Qui fuit la lumière, qui ne supporte pas d'être exposé à la clarté."
+ },
+ {
+  "mot": "Lucubration",
+  "nature": "n.f.",
+  "definition": "Travail intellectuel prolongé et pénible ; élucubration bizarre et peu sérieuse."
+ },
+ {
+  "mot": "Lénifiant",
+  "nature": "adj.",
+  "definition": "Qui apaise, qui calme la douleur physique ou morale ; adoucissant."
+ },
+ {
+  "mot": "Lésine",
+  "nature": "n.f.",
+  "definition": "Avarice sordide, mesquinerie excessive dans les plus petites dépenses."
+ },
+ {
+  "mot": "Magniloquence",
+  "nature": "n.f.",
+  "definition": "Style pompeux et ampoulé, tendance à parler en termes grandioses."
+ },
+ {
+  "mot": "Nosographie",
+  "nature": "n.f.",
+  "definition": "Description et classification méthodique des maladies."
+ },
+ {
+  "mot": "Obséquieux",
+  "nature": "adj.",
+  "definition": "Excessivement complaisant et servile ; d'une politesse affectée et rampante."
+ },
+ {
+  "mot": "Paralogisme",
+  "nature": "n.m.",
+  "definition": "Raisonnement faux fait de bonne foi, par erreur involontaire."
+ },
+ {
+  "mot": "Quiétisme",
+  "nature": "n.m.",
+  "definition": "Doctrine mystique préconisant un état d'âme paisible par abandon à Dieu."
+ },
+ {
+  "mot": "Quérulence",
+  "nature": "n.f.",
+  "definition": "Tendance pathologique à se plaindre et à multiplier les procès sans fondement."
+ },
+ {
+  "mot": "Ratiociner",
+  "nature": "v.i.",
+  "definition": "Raisonner subtilement mais de façon creuse ; se perdre dans des raisonnements stériles."
+ },
+ {
+  "mot": "Sibyllin",
+  "nature": "adj.",
+  "definition": "Dont le sens est obscur et mystérieux, comparable aux oracles des sibylles."
+ },
+ {
+  "mot": "Simagrée",
+  "nature": "n.f.",
+  "definition": "Grimace, minauderie affectée ; manière d'agir avec affectation ridicule."
+ },
+ {
+  "mot": "Simonie",
+  "nature": "n.f.",
+  "definition": "Trafic des choses sacrées, achat ou vente de biens spirituels ou ecclésiastiques."
+ },
+ {
+  "mot": "Truchement",
+  "nature": "n.m.",
+  "definition": "Interprète servant d'intermédiaire entre personnes de langues différentes."
+ },
+ {
+  "mot": "Velléité",
+  "nature": "n.f.",
+  "definition": "Volonté faible et sans suite ; intention qui n'aboutit pas à une action réelle."
+ },
+ {
+  "mot": "Verbeux",
+  "nature": "adj.",
+  "definition": "Qui emploie beaucoup de mots pour dire peu de chose ; diffus, prolixe."
+ },
+ {
+  "mot": "Vilénie",
+  "nature": "n.f.",
+  "definition": "Caractère vil, bassesse morale ; acte ignoble et méprisable."
+ },
+ {
+  "mot": "Volubilité",
+  "nature": "n.f.",
+  "definition": "Caractère de quelqu'un qui parle avec une grande rapidité et facilité."
+ },
+ {
+  "mot": "Vénalité",
+  "nature": "n.f.",
+  "definition": "Caractère de ce qui s'achète ; disposition à se laisser corrompre pour de l'argent."
+ },
+ {
+  "mot": "Wilhelminien",
+  "nature": "adj.",
+  "definition": "Relatif à la période du règne de Guillaume II d'Allemagne, entre 1888 et 1918."
+ },
+ {
+  "mot": "Xylographie",
+  "nature": "n.f.",
+  "definition": "Gravure sur bois permettant de reproduire des textes ou images en relief."
+ },
+ {
+  "mot": "Xénolithe",
+  "nature": "n.m.",
+  "definition": "Fragment de roche étrangère inclus dans une roche éruptive lors de sa consolidation."
+ },
+ {
+  "mot": "Yataghan",
+  "nature": "n.m.",
+  "definition": "Sabre turc à lame recourbée dont le tranchant est du côté concave."
+ },
+ {
+  "mot": "Zymase",
+  "nature": "n.f.",
+  "definition": "Complexe enzymatique extrait de levures, décomposant le glucose en alcool et gaz carbonique."
+ },
+ {
+  "mot": "Égotisme",
+  "nature": "n.m.",
+  "definition": "Tendance à parler souvent de soi-même et à se placer au centre de ses préoccupations."
+ }
+]
