@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource/eb-garamond": "^5.3.1",
-    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "@fontsource/young-serif": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "vite-plugin-pwa": "^2.0.0"

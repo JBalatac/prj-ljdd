@@ -1,4 +1,4 @@
-# Le jeu du Dictionnaire
+# Le jeu du dictionnaire
 
 Jeu de bluff lexical pour téléphone : un Maître choisit un mot rare, les autres inventent de fausses définitions, puis chacun tente de trouver la vraie.
 

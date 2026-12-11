@@ -182,9 +182,9 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
   }
 
   const menuItems = [
-    ...(partie && phase !== 'joueurs' ? [{ label: '🏆 Scores en cours', action: () => setModale('scores') }] : []),
-    { label: '📖 Règles du jeu', action: () => setModale('regles') },
-    { label: '🏠 Retour à l’accueil', action: retourAccueil, danger: true },
+    ...(partie && phase !== 'joueurs' ? [{ label: 'Scores en cours', action: () => setModale('scores') }] : []),
+    { label: 'Règles du jeu', action: () => setModale('regles') },
+    { label: 'Retour à l’accueil', action: retourAccueil, danger: true },
   ]
 
   return (
@@ -255,25 +255,25 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
             {erreur && <p className="erreur">{erreur}</p>}
             <div className="spacer"></div>
             <button className="btn btn-p mt14" onClick={demarrer}>
-              Valider les joueurs →
+              Valider les joueurs
             </button>
             <button className="btn btn-s mt8" onClick={quitter}>
-              ← Retour
+              Retour
             </button>
           </Ecran>
         )
 
       case 'annonceMaitre':
         return (
-          <Ecran>
+          <Ecran encre>
             {entete(lblManche)}
             <div className="spacer"></div>
             <Annonce role="Maître du jeu" nom={maitre!.nom}>
-              <p style={{ fontSize: 13, fontStyle: 'italic', color: 'var(--gris)' }}>choisit un mot dans le dictionnaire</p>
+              <p>Prenez le téléphone et choisissez un mot que personne ne connaît.</p>
             </Annonce>
             <div className="spacer"></div>
             <button className="btn btn-p" onClick={() => setPhase('dico')}>
-              Je prends le téléphone →
+              Je prends le téléphone
             </button>
           </Ecran>
         )
@@ -285,21 +285,19 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
         return (
           <Ecran>
             {entete(lblManche)}
-            <h2>Le mot choisi</h2>
-            <div className="filet"></div>
+            <h2>Votre mot</h2>
             <div className="dico-card mt12">
               <p className="mot-big">{m!.mot!.mot}</p>
               <p className="mot-nat">{m!.mot!.nature}</p>
-              <div className="filet" style={{ margin: '7px 0' }}></div>
-              <p className="mot-def">{m!.mot!.definition}</p>
+              <p className="mot-def mt10">{m!.mot!.definition}</p>
             </div>
             <p className="sm mt12 center">Cette définition restera secrète jusqu’à la lecture.</p>
             <div className="spacer"></div>
             <button className="btn btn-p mt14" onClick={() => setPhase('annonceRedac')}>
-              Ce mot est parfait →
+              Ce mot est parfait
             </button>
             <button className="btn btn-s mt8" onClick={() => setPhase('dico')}>
-              ← Choisir un autre mot
+              Choisir un autre mot
             </button>
           </Ecran>
         )
@@ -307,22 +305,22 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
       case 'annonceRedac': {
         const total = m!.redacteurs.length
         return (
-          <Ecran>
-            {entete(`Rédaction ${m!.redIdx + 1} / ${total}`)}
+          <Ecran encre>
+            {entete(`Rédaction ${m!.redIdx + 1} sur ${total}`)}
             <div className="prog">
               <div className="prog-fill" style={{ width: `${(m!.redIdx / total) * 100}%` }}></div>
             </div>
             <div className="spacer"></div>
-            <Annonce role="Rédacteur" nom={nom(m!.redacteurs[m!.redIdx])} couleurOr>
-              <p style={{ fontSize: 13, fontStyle: 'italic', color: 'var(--gris)' }}>
-                À vous d’inventer une définition pour :
+            <Annonce role="À vous d’écrire" nom={nom(m!.redacteurs[m!.redIdx])}>
+              <p>
+                Inventez une définition pour
                 <br />
-                <strong style={{ fontFamily: "'Playfair Display',serif", fontSize: 16 }}>{m!.mot!.mot}</strong>
+                <strong>{m!.mot!.mot}</strong>
               </p>
             </Annonce>
             <div className="spacer"></div>
             <button className="btn btn-p" onClick={() => setPhase('secret')}>
-              J’ai le téléphone →
+              J’ai le téléphone
             </button>
           </Ecran>
         )
@@ -330,19 +328,16 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
 
       case 'secret':
         return (
-          <Ecran>
-            {entete('Confidentialité')}
+          <Ecran encre>
+            {entete('Chut')}
             <div className="spacer"></div>
-            <div className="center">
-              <div style={{ fontSize: 52, marginBottom: 12 }}>🤫</div>
-              <h3>Gardez l’écran secret</h3>
-              <p className="mt12" style={{ fontStyle: 'italic', color: 'var(--gris)' }}>
-                Les autres ne doivent pas voir votre définition.
-              </p>
+            <div className="ann">
+              <p className="ann-nom" style={{ fontSize: 44 }}>Écran caché ?</p>
+              <p>Personne ne doit lire votre définition par-dessus votre épaule.</p>
             </div>
             <div className="spacer"></div>
             <button className="btn btn-p" onClick={() => setPhase('rediger')}>
-              Je suis seul à voir l’écran →
+              Je suis seul à voir l’écran
             </button>
           </Ecran>
         )
@@ -352,22 +347,16 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
           <Ecran>
             {entete('Rédaction')}
             <div className="dico-card mb12">
-              <p className="mot-big" style={{ fontSize: 19 }}>
-                {m!.mot!.mot}
-              </p>
-              <p className="mot-nat" style={{ fontSize: 12, marginTop: 2 }}>
-                {m!.mot!.nature}
-              </p>
-              <p style={{ fontSize: 11, color: 'var(--gris)', fontStyle: 'italic', marginTop: 4 }}>
-                💡 {CONSEILS[m!.mot!.nature] ?? 'Inspirez-vous du style du dictionnaire.'}
-              </p>
+              <p className="mot-big">{m!.mot!.mot}</p>
+              <p className="mot-nat">{m!.mot!.nature}</p>
+              <p className="sm mt10">{CONSEILS[m!.mot!.nature] ?? 'Imitez le style d’un dictionnaire.'}</p>
             </div>
-            <p className="sm mb6">Rédigez votre fausse définition :</p>
+            <p className="sm mb6">Votre fausse définition</p>
             <textarea rows={6} maxLength={300} value={m!.brouillon} onChange={(e) => setM({ ...m!, brouillon: e.target.value })} placeholder="Ex : Se dit d’une plante des marais dont les feuilles…" />
-            <p className="sm mt6">Soyez crédible. Trompez vos amis.</p>
+            <p className="sm mt6">Soyez crédible : le but est que les autres votent pour elle.</p>
             <div className="spacer"></div>
             <button className="btn btn-p mt12" disabled={!m!.brouillon.trim()} onClick={() => setPhase('relire')}>
-              Relire ma définition →
+              Relire ma définition
             </button>
           </Ecran>
         )
@@ -378,42 +367,30 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
             {entete('Validation')}
             <h2>Votre définition</h2>
             <div className="dico-card mt12">
-              <p className="mot-big" style={{ fontSize: 17 }}>
-                {m!.mot!.mot}
-              </p>
-              <div className="filet" style={{ margin: '7px 0' }}></div>
-              <p className="mot-def">{m!.brouillon.trim()}</p>
+              <p className="mot-big">{m!.mot!.mot}</p>
+              <p className="mot-def mt10">{m!.brouillon.trim()}</p>
             </div>
             <div className="spacer"></div>
             <button className="btn btn-p mt14" onClick={validerDefinition}>
-              Valider cette définition →
+              Valider cette définition
             </button>
             <button className="btn btn-s mt8" onClick={() => setPhase('rediger')}>
-              ← Modifier
+              Modifier
             </button>
           </Ecran>
         )
 
       case 'tousRediges':
         return (
-          <Ecran>
-            {entete('Lecture')}
+          <Ecran encre>
+            {entete('Tout le monde a écrit')}
             <div className="spacer"></div>
-            <div className="center">
-              <div className="orn" style={{ fontSize: 24, letterSpacing: 7 }}>
-                ❧ ✦ ❧
-              </div>
-              <h2 className="mt12">Tous ont rédigé !</h2>
-              <div className="filet" style={{ margin: '16px auto', width: 90 }}></div>
-              <p className="lead" style={{ fontStyle: 'italic' }}>
-                Remettez le téléphone à
-                <br />
-                <strong>{maitre!.nom}</strong>
-              </p>
-            </div>
+            <Annonce role="Rendez le téléphone à" nom={maitre!.nom}>
+              <p>Le Maître va lire les définitions à voix haute.</p>
+            </Annonce>
             <div className="spacer"></div>
             <button className="btn btn-p" onClick={preparerLecture}>
-              Le Maître a le téléphone →
+              Le Maître a le téléphone
             </button>
           </Ecran>
         )
@@ -437,7 +414,7 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
             </div>
             <div className="spacer"></div>
             <button className="btn btn-p mt12" onClick={() => setPhase('lecture')}>
-              Je suis prêt à lire →
+              Je suis prêt à lire
             </button>
           </Ecran>
         )
@@ -449,29 +426,29 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
           <Ecran>
             {entete('Lecture à voix haute')}
             <div className="badge">
-              Définition {m!.lectureIdx + 1} / {total}
+              Définition {m!.lectureIdx + 1} sur {total}
             </div>
             <div className="dico-card mt6">
-              <p className="mot-big" style={{ fontSize: 17 }}>
-                {m!.mot!.mot}
+              <p className="mot-big">{m!.mot!.mot}</p>
+              <p className="mot-nat">{m!.mot!.nature}</p>
+              <p className="mot-def mt12" style={{ fontSize: 21, lineHeight: 1.5 }}>
+                {m!.lecture[m!.lectureIdx].texte}
               </p>
-              <div className="filet" style={{ margin: '7px 0' }}></div>
-              <p className="mot-def">{m!.lecture[m!.lectureIdx].texte}</p>
             </div>
-            <p className="sm mt12 center">Lisez cette définition à voix haute.</p>
+            <p className="sm mt12 center">Lisez-la à voix haute, sans hésiter.</p>
             <div className="spacer"></div>
             {m!.lectureIdx > 0 && (
               <button className="btn btn-s mt12" onClick={() => setM({ ...m!, lectureIdx: m!.lectureIdx - 1 })}>
-                ← Précédente
+                Précédente
               </button>
             )}
             {dernier ? (
               <button className="btn btn-or mt8" onClick={() => (setM({ ...m!, votes: {} }), setPhase('vote'))}>
-                Passer au vote →
+                Passer au vote
               </button>
             ) : (
               <button className="btn btn-p mt8" onClick={() => setM({ ...m!, lectureIdx: m!.lectureIdx + 1 })}>
-                Définition suivante →
+                Définition suivante
               </button>
             )}
           </Ecran>
@@ -483,13 +460,8 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
         return (
           <Ecran>
             {entete('Vote')}
-            <h2 className="mb6">Qui vote pour quoi ?</h2>
-            <p className="sm mb10">Chaque joueur annonce à voix haute le numéro de la définition qu’il croit vraie.</p>
-            <div className="dico-card mb10" style={{ borderLeftColor: 'var(--rouge)' }}>
-              <p className="mot-big" style={{ fontSize: 16 }}>
-                {m!.mot!.mot}
-              </p>
-            </div>
+            <h2 className="mb6">Quelle est la vraie définition de {m!.mot!.mot} ?</h2>
+            <p className="sm mb10">Chaque joueur annonce son numéro, le Maître le note.</p>
             {m!.redacteurs.map((id) => (
               <div key={id} className="vote-joueur-row">
                 <div className="vote-joueur-nom">{nom(id)}</div>
@@ -508,7 +480,7 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
             {manquants.length > 0 && <p className="sm mt10">En attente : {manquants.map(nom).join(', ')}</p>}
             <div className="spacer"></div>
             <button className="btn btn-p mt14" disabled={manquants.length > 0} onClick={validerVotes}>
-              Valider tous les votes →
+              Valider tous les votes
             </button>
           </Ecran>
         )
@@ -519,40 +491,38 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
         const lignes = [...partie!.joueurs].sort((a, b) => (m!.points[b.id] ?? 0) - (m!.points[a.id] ?? 0)).map((j) => ({ nom: j.nom, pts: m!.points[j.id] ?? 0 }))
         return (
           <Ecran>
-            {entete(`Résultats — Manche ${partie!.manche}`)}
-            <h2>Révélation</h2>
-            <div className="filet"></div>
-            <p className="sm mb6">
-              Le mot était : <strong>{m!.mot!.mot}</strong>
-            </p>
-            <div style={{ overflowY: 'auto', maxHeight: 260 }}>
+            {entete(lblManche)}
+            <h2>{m!.mot!.mot}</h2>
+            <p className="sm mb6">Voici qui a écrit quoi.</p>
+            <div>
               {m!.lecture.map((d, i) => {
                 const vraie = d.auteurId === null
                 const nb = d.votes.length
                 return (
-                  <div key={i} className={'rev-item rev-shown ' + (vraie ? 'vraie' : nb > 0 ? 'bluff' : '')} style={{ animation: `pageTurn .35s ease-out ${i * 0.12}s both` }}>
+                  <div key={i} className={'rev-item ' + (vraie ? 'vraie' : nb > 0 ? 'bluff' : '')} style={{ animation: `arrivee .3s ease-out ${i * 0.1}s both` }}>
                     <div className="rev-aut">
-                      {vraie ? '✦ Vraie définition' : `Par ${nom(d.auteurId!)}`} — {nb} vote{nb > 1 ? 's' : ''}
-                      {nb > 0 && ` (${d.votes.map(nom).join(', ')})`}
+                      {vraie ? 'La vraie définition' : `Inventée par ${nom(d.auteurId!)}`}
+                      {vraie
+                        ? nb > 0 ? `, trouvée par ${d.votes.map(nom).join(', ')}` : ', personne ne l’a trouvée'
+                        : nb > 0 ? `, a piégé ${d.votes.map(nom).join(', ')}` : ', personne n’y a cru'}
                     </div>
-                    <p className="mot-def" style={{ fontSize: 13 }}>
-                      {d.texte}
+                    <p className="mot-def" style={{ fontSize: 16 }}>
+                      {vraie ? <span className="surligne anime" style={{ animationDelay: `${m!.lecture.length * 0.1 + 0.2}s` }}>{d.texte}</span> : d.texte}
                     </p>
                   </div>
                 )
               })}
             </div>
-            <div className="filet mt12"></div>
-            <h3 className="mt12 mb6">Points de la manche</h3>
+            <h3 className="mt16 mb6">Points de la manche</h3>
             <Classement lignes={lignes} prefixe="+" />
             <div className="spacer"></div>
             {dernier ? (
               <button className="btn btn-or mt12" onClick={finDePartie}>
-                Voir les scores finaux →
+                Voir les scores finaux
               </button>
             ) : (
               <button className="btn btn-p mt12" onClick={mancheSuivante}>
-                Manche suivante →
+                Manche suivante
               </button>
             )}
           </Ecran>
@@ -563,17 +533,21 @@ export function ModeLocal({ quitter }: { quitter: () => void }) {
         return (
           <Ecran>
             <Entete titre="Fin de partie" />
-            <h1 style={{ fontSize: 24 }}>
-              Résultats
-              <br />
-              finaux
-            </h1>
-            <div className="orn mt6">✦ ✦ ✦</div>
-            <div className="filet mb12"></div>
+            {(() => {
+              const gagnants = classement.filter((c) => c.pts === classement[0]?.pts).map((c) => c.nom)
+              return (
+                <>
+                  <p className="sm">{gagnants.length > 1 ? 'Ex æquo en tête' : 'Vainqueur'}</p>
+                  <h1 className="mb14">
+                    <span className="surligne anime">{gagnants.join(' et ')}</span>
+                  </h1>
+                </>
+              )
+            })()}
             <Classement lignes={classement} />
             <div className="spacer"></div>
             <button className="btn btn-p mt20" onClick={rejouer}>
-              Rejouer avec les mêmes joueurs →
+              Rejouer avec les mêmes joueurs
             </button>
             <button className="btn btn-s mt8" onClick={quitter}>
               Accueil
@@ -614,10 +588,10 @@ function EcranDico({ entete, exclus, choisi, valider }: { entete: ReactNode; exc
   return (
     <Ecran>
       {entete}
-      <h2>Feuilleter le dictionnaire</h2>
+      <h2>Choisissez un mot</h2>
       <div className="dico-wrap mt12">
         <p className="page-lbl">
-          Page {page[0]} · {restants} mots jamais joués
+          Lettre {page[0]}, {restants} mots jamais joués
         </p>
         <div className="lettres">
           {pages.map(([l]) => (
@@ -646,10 +620,10 @@ function EcranDico({ entete, exclus, choisi, valider }: { entete: ReactNode; exc
           setSel(x)
         }}
       >
-        🎲 Un mot au hasard
+        Un mot au hasard
       </button>
       <button className="btn btn-p mt8" disabled={!sel} onClick={() => sel && valider(sel)}>
-        Valider ce mot →
+        Valider ce mot
       </button>
     </Ecran>
   )

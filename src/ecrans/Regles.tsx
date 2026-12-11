@@ -1,5 +1,5 @@
 export function ContenuRegles() {
-  const p = { fontSize: 13, lineHeight: 1.6 }
+  const p = { fontSize: 15, lineHeight: 1.55 }
   return (
     <>
       <p className="sm mb14">Le jeu du bluff lexical depuis 1977 (plus ou moins).</p>
@@ -30,7 +30,7 @@ export function ContenuRegles() {
       </div>
       <div className="filet"></div>
       <h3 className="mb6">Calcul des points</h3>
-      <p style={{ fontSize: 13, lineHeight: 1.8 }}>
+      <p style={{ fontSize: 15, lineHeight: 1.7 }}>
         <strong>Trouver la vraie définition</strong> : +2 pts.
         <br />
         <strong>Chaque vote reçu</strong> sur sa fausse définition : +1 pt.
@@ -63,13 +63,13 @@ export function ContenuInstallation() {
       </p>
       <div className="regle-phase">
         <h3>iPhone (Safari)</h3>
-        <p style={{ fontSize: 13 }}>
+        <p style={{ fontSize: 15 }}>
           Touchez le bouton <strong>Partager</strong> (carré avec une flèche), puis <strong>Sur l’écran d’accueil</strong>.
         </p>
       </div>
       <div className="regle-phase">
         <h3>Android (Chrome)</h3>
-        <p style={{ fontSize: 13 }}>
+        <p style={{ fontSize: 15 }}>
           Touchez le menu <strong>⋮</strong>, puis <strong>Installer l’application</strong> (ou « Ajouter à l’écran
           d’accueil »).
         </p>

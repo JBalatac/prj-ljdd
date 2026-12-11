@@ -23,7 +23,7 @@ export function Historique({ retour }: { retour: () => void }) {
               </p>
               <p className="hist-mot">
                 {m.mot}{' '}
-                <span style={{ fontFamily: "'EB Garamond',serif", fontSize: 13, color: 'var(--gris)', fontStyle: 'italic' }}>
+                <span style={{ fontFamily: 'var(--f-texte)', fontSize: 13, color: 'var(--gris)', fontStyle: 'italic' }}>
                   {m.nature}
                 </span>
               </p>
@@ -44,7 +44,7 @@ export function Historique({ retour }: { retour: () => void }) {
           ))}
         </div>
         <button className="btn btn-s mt14" onClick={() => setDetail(null)}>
-          ← Historique
+          Historique
         </button>
       </Ecran>
     )
@@ -52,8 +52,8 @@ export function Historique({ retour }: { retour: () => void }) {
 
   return (
     <Ecran>
-      <Entete titre="Historique" />
-      <h2>Parties précédentes</h2>
+      <Entete titre="Parties jouées" />
+      <h2>Vos parties</h2>
       <div className="filet mb10"></div>
       <div style={{ overflowY: 'auto', flex: 1 }}>
         {hist.length === 0 && (
@@ -69,14 +69,14 @@ export function Historique({ retour }: { retour: () => void }) {
             <div className="hist-joueurs">{p.joueurs.join(', ')}</div>
             {p.classement[0] && (
               <div className="hist-winner">
-                🥇 {p.classement[0].joueur} — {p.classement[0].pts} pt{p.classement[0].pts > 1 ? 's' : ''}
+                Vainqueur : {p.classement[0].joueur}, {p.classement[0].pts} pt{p.classement[0].pts > 1 ? 's' : ''}
               </div>
             )}
           </div>
         ))}
       </div>
       <button className="btn btn-s mt14" onClick={retour}>
-        ← Retour
+        Retour
       </button>
     </Ecran>
   )
