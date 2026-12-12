@@ -214,16 +214,6 @@ export function actionEnvoyerDefinition(p: PartieEnLigne, uid: string, texte: st
   return { [`m/defs/${uid}`]: t }
 }
 
-export function actionJaiLu(p: PartieEnLigne, uid: string): Ecritures {
-  if (p.phase !== 'lecture') return {}
-  return { [`m/lus/${uid}`]: true }
-}
-
-export function actionForcerVote(p: PartieEnLigne, uid: string): Ecritures {
-  if (p.phase !== 'lecture' || (p.m?.maitre !== uid && p.hote !== uid)) throw new ErreurEnLigne('Seul le Maître peut passer au vote.')
-  return { 'm/forcer': true }
-}
-
 /** Peut-on voter pour la définition n° idx ? Jamais pour la sienne. */
 export function voteAutorise(p: PartieEnLigne, uid: string, idx: number): boolean {
   const d = p.m?.lecture?.[idx]
@@ -303,14 +293,12 @@ export function transitionHote(p: PartieEnLigne, maintenant: number, alea: <T>(t
         .filter((id) => (defs[id] ?? '').trim())
         .map((id) => ({ auteur: id, texte: defs[id].trim().slice(0, MAX_TEXTE) }))
       const lecture = alea([{ auteur: '', texte: m.vraie ?? '' }, ...fausses])
-      return { phase: 'lecture', 'm/lecture': lecture, 'm/debut': HEURE_SERVEUR, 'm/duree': null }
+      // Pas d'étape « lecture » séparée : les définitions sont lues sur l'écran de vote.
+      return { phase: 'vote', 'm/lecture': lecture, 'm/debut': HEURE_SERVEUR, 'm/duree': DUREE_VOTE }
     }
 
-    case 'lecture': {
-      const lus = m.lus ?? {}
-      if (m.forcer || tousOnt((id) => !!lus[id])) return { phase: 'vote', 'm/debut': HEURE_SERVEUR, 'm/duree': DUREE_VOTE }
-      return null
-    }
+    case 'lecture': // anciennes parties restées dans cette phase : on passe au vote
+      return { phase: 'vote', 'm/debut': HEURE_SERVEUR, 'm/duree': DUREE_VOTE }
 
     case 'vote': {
       const votes = m.votes ?? {}

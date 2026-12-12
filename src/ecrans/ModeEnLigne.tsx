@@ -6,8 +6,6 @@ import {
   actionChoisirMot,
   actionDevenirHote,
   actionEnvoyerDefinition,
-  actionForcerVote,
-  actionJaiLu,
   actionLancer,
   actionMancheSuivante,
   actionPasserMaitre,
@@ -164,7 +162,7 @@ export function ModeEnLigne({ quitter, codeInitial }: { quitter: () => void; cod
   const moi = s?.uid ?? ''
   const estHote = !!p && p.hote === moi
 
-  // L'hôte fait avancer la partie : fin de rédaction, de lecture, de vote…
+  // L'hôte fait avancer la partie : fin de rédaction, de vote…
   const enVol = useRef('')
   useEffect(() => {
     if (!s || !code || !estHote) return
@@ -376,8 +374,7 @@ export function ModeEnLigne({ quitter, codeInitial }: { quitter: () => void; cod
         return <Choix key={ctx.p.manche + ctx.p.m!.maitre} {...ctx} lblManche={lblManche} />
       case 'redaction':
         return <Redaction key={ctx.p.manche} {...ctx} />
-      case 'lecture':
-        return <Lecture {...ctx} />
+      case 'lecture': // anciennes parties : même écran que le vote
       case 'vote':
         return <Vote key={ctx.p.manche} {...ctx} />
       case 'resultats':
@@ -671,7 +668,7 @@ function Choix({ p, moi, agir, entete, lblManche }: Ctx & { lblManche: string })
         <p className="mot-nat">{mot!.nature}</p>
         <p className="mot-def mt10">{mot!.definition}</p>
       </div>
-      <p className="sm mt12 center">Cette définition restera secrète jusqu’à la lecture.</p>
+      <p className="sm mt12 center">Cette définition restera secrète jusqu’au vote.</p>
       <div className="spacer"></div>
       <button
         className="btn btn-p mt14"
@@ -725,7 +722,7 @@ function Redaction({ p, s, moi, agir, entete }: Ctx) {
         <h3 className="mt16 mb6">Les autres rédigent</h3>
         <Pointage p={p} ids={redacteurs} fait={(id) => !!m.defs?.[id]} libelle="a rendu" />
         <div className="spacer"></div>
-        <p className="sm center">La lecture commencera quand tout le monde aura rendu sa définition, ou à la fin du temps.</p>
+        <p className="sm center">Le vote commencera quand tout le monde aura rendu sa définition, ou à la fin du temps.</p>
       </Ecran>
     )
 
@@ -779,45 +776,6 @@ function Redaction({ p, s, moi, agir, entete }: Ctx) {
   )
 }
 
-// ─── Lecture ───
-
-function Lecture({ p, moi, agir, entete }: Ctx) {
-  const m = p.m!
-  const lecture = m.lecture ?? []
-  const estMaitre = m.maitre === moi
-  const lu = !!m.lus?.[moi]
-  const lecteurs = nonMaitres(p)
-  return (
-    <Ecran>
-      {entete('Lecture')}
-      <div className="dico-card">
-        <p className="mot-big">{m.mot?.mot}</p>
-        <p className="mot-nat">{m.mot?.nature}</p>
-      </div>
-      <p className="sm mt12 mb6">{estMaitre ? 'Voici les définitions, dans le même ordre pour tous. Vous pouvez les lire à voix haute.' : 'Lisez attentivement : l’une d’elles est la vraie.'}</p>
-      {lecture.map((d, i) => (
-        <div key={i} className="rev-item">
-          <div className="rev-aut">Définition {i + 1}</div>
-          <p className="mot-def">{d.texte}</p>
-        </div>
-      ))}
-      <h3 className="mt16 mb6">Qui a lu ?</h3>
-      <Pointage p={p} ids={lecteurs} fait={(id) => !!m.lus?.[id]} libelle="a lu" />
-      <div className="spacer"></div>
-      {!estMaitre && (
-        <button className="btn btn-p mt12" disabled={lu} onClick={() => agir((x) => actionJaiLu(x, moi))}>
-          {lu ? 'En attente des autres…' : 'J’ai lu'}
-        </button>
-      )}
-      {(estMaitre || (p.hote === moi && !estConnecte(p, m.maitre))) && (
-        <button className="btn btn-or mt12" disabled={m.forcer} onClick={() => agir((x) => actionForcerVote(x, moi))}>
-          Passer au vote maintenant
-        </button>
-      )}
-    </Ecran>
-  )
-}
-
 // ─── Vote ───
 
 function Vote({ p, s, moi, agir, entete }: Ctx) {
@@ -846,7 +804,14 @@ function Vote({ p, s, moi, agir, entete }: Ctx) {
         {entete('Vote')}
         <Minuteur fin={fin} maintenant={maintenant} />
         <h2 className="mt10">Les joueurs votent</h2>
-        <p className="sm mt6 mb10">Quelle est la vraie définition de {m.mot?.mot} ?</p>
+        <p className="sm mt6 mb10">Quelle est la vraie définition de {m.mot?.mot} ? Vous pouvez lire les définitions à voix haute.</p>
+        {lecture.map((d, i) => (
+          <div key={i} className="rev-item">
+            <div className="rev-aut">Définition {i + 1}</div>
+            <p className="mot-def">{d.texte}</p>
+          </div>
+        ))}
+        <h3 className="mt16 mb6">Qui a voté ?</h3>
         <Pointage p={p} ids={votants} fait={(id) => m.votes?.[id] !== undefined} libelle="a voté" />
         <div className="spacer"></div>
         <p className="sm center">Les résultats s’afficheront quand tout le monde aura voté, ou au bout de 2 minutes.</p>

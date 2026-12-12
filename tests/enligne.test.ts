@@ -7,8 +7,6 @@ import {
   actionChoisirMot,
   actionDevenirHote,
   actionEnvoyerDefinition,
-  actionForcerVote,
-  actionJaiLu,
   actionLancer,
   actionMancheSuivante,
   actionVoter,
@@ -146,9 +144,10 @@ async function main() {
   await test('on attend le dernier', async () => assert.equal(await ticHote(code), false))
   await agir(autres[2], code, (q) => actionEnvoyerDefinition(q, autres[2], '  Fausse 2  '))
   assert.equal(await ticHote(code), true)
-  await test('lecture : vraie + fausses, ordre stocké une fois pour tous', async () => {
+  await test('passage direct au vote : vraie + fausses, ordre stocké une fois pour tous', async () => {
     p = await etat(code)
-    assert.equal(p.phase, 'lecture')
+    assert.equal(p.phase, 'vote')
+    assert.equal(p.m!.duree, DUREE_VOTE)
     const l = p.m!.lecture!
     assert.equal(l.length, 4)
     assert.equal(l.filter((d) => d.auteur === '').length, 1)
@@ -156,10 +155,6 @@ async function main() {
     const vuParB = normaliser(code, (await tel(B).lire(code))!).m!.lecture
     assert.deepEqual(vuParB, l)
   })
-  for (const id of autres.slice(0, 2)) await agir(id, code, (q) => actionJaiLu(q, id))
-  await test('vote seulement quand tous ont lu', async () => assert.equal(await ticHote(code), false))
-  await agir(autres[2], code, (q) => actionJaiLu(q, autres[2]))
-  assert.equal(await ticHote(code), true)
   p = await etat(code)
   await test('vote : 2 minutes', async () => {
     assert.equal(p.phase, 'vote')
@@ -215,23 +210,16 @@ async function main() {
     t += 180_000 - 1
     assert.equal(await ticHote(code), false)
   })
-  await test('temps écoulé (+ délai de grâce) : lecture sans le retardataire', async () => {
+  await test('temps écoulé (+ délai de grâce) : vote sans le retardataire', async () => {
     t += GRACE_MS + 1
     assert.equal(await ticHote(code), true)
     p = await etat(code)
-    assert.equal(p.phase, 'lecture')
+    assert.equal(p.phase, 'vote')
     assert.equal(p.m!.lecture!.length, 3)
     assert.ok(!p.m!.lecture!.some((d) => d.auteur === autres2[2]))
   })
   await test('écrire après la fin est refusé', async () => {
     await assert.rejects(agir(autres2[2], code, (q) => actionEnvoyerDefinition(q, autres2[2], 'trop tard')), /terminée/)
-  })
-  await test('le Maître peut forcer le passage au vote', async () => {
-    const simple = autres2.find((id) => id !== A)!
-    await assert.rejects(agir(simple, code, (q) => actionForcerVote(q, simple)), /Maître/)
-    await agir(m2, code, (q) => actionForcerVote(q, m2))
-    assert.equal(await ticHote(code), true)
-    assert.equal((await etat(code)).phase, 'vote')
   })
   p = await etat(code)
   const l2 = p.m!.lecture!

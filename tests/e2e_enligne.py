@@ -96,7 +96,7 @@ with sync_playwright() as pw:
     pm.get_by_role("button", name="Ouvrir le dictionnaire").click()
     pm.get_by_role("button", name="Un mot au hasard").click()
     capture(pm, "07-dictionnaire-maitre")
-    pm.get_by_role("button", name="Valider ce mot").click()
+    pm.get_by_role("button", name=re.compile("Valider")).click()
     mot = pm.locator(".mot-big").inner_text()
     vraie = pm.locator(".mot-def").inner_text()
     print("Mot :", mot)
@@ -124,9 +124,7 @@ with sync_playwright() as pw:
     ordres = [[t.strip() for t in p.locator(".rev-item .mot-def").all_inner_texts()] for p in tels.values()]
     assert ordres[0] == ordres[1] == ordres[2], ordres
     assert vraie in ordres[0]
-    capture(tels[autres[0]], "10-lecture")
-    for nom in autres:
-        tels[nom].get_by_role("button", name="J’ai lu").click()
+    capture(tels[autres[0]], "10-vote-direct")
 
     # 6. Vote : impossible de voter pour sa définition
     for i, nom in enumerate(autres):

@@ -56,11 +56,11 @@ export default function App() {
             </ol>
           </div>
           <div className="gap8">
-            <button className="btn btn-p" onClick={() => setVue('local')}>
-              Jouer sur un seul téléphone
+            <button className="btn btn-p" onClick={() => setVue('enligne')}>
+              Jouer en ligne
             </button>
-            <button className="btn btn-s" onClick={() => setVue('enligne')}>
-              Jouer en ligne, chacun son téléphone
+            <button className="btn btn-s" onClick={() => setVue('local')}>
+              Jouer hors ligne (sur un seul téléphone)
             </button>
           </div>
           <div className="liens">
