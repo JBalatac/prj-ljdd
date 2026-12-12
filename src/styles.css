@@ -50,7 +50,7 @@ button { font: inherit; color: inherit }
   min-height: 100dvh;
   margin: 0 auto;
   position: relative;
-  overflow: hidden;
+  overflow: clip; /* pas hidden : hidden casserait les éléments sticky */
   background-color: var(--papier);
   background-image:
     linear-gradient(to right, transparent 27px, var(--marge) 27px, var(--marge) 28.5px, transparent 28.5px),
@@ -179,7 +179,7 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--encre) }
   font-family: var(--f-titre); font-size: 17px; color: var(--encre); background: var(--encre-pale);
 }
 .lettre.sel { background: var(--encre); color: #fff }
-.dico-scroll { flex: 1; min-height: 180px; max-height: 52dvh; overflow-y: auto; margin-top: 12px; -webkit-overflow-scrolling: touch }
+.dico-scroll { flex: 1; min-height: 180px; max-height: 40dvh; overflow-y: auto; margin-top: 12px; -webkit-overflow-scrolling: touch }
 .dico-entry { padding: 12px 6px; border-bottom: 1px solid var(--ligne); cursor: pointer; border-radius: 10px }
 .dico-entry:hover { background: rgba(255,255,255,.6) }
 .d-mot { font-family: var(--f-titre); font-size: 20px; color: var(--encre) }
@@ -344,3 +344,12 @@ input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--encre) }
 .choix-def.sel { border-left-color: var(--surligneur); box-shadow: 0 0 0 3px var(--surligneur), var(--ombre) }
 .choix-def.sienne { opacity: .5; cursor: default; background: var(--encre-pale) }
 .choix-def:disabled { cursor: default }
+
+/* Boutons du choix de mot : toujours visibles en bas de l'écran */
+.dico-actions {
+  position: sticky; bottom: 0; z-index: 20;
+  margin: 10px -20px 0 -44px;
+  padding: 12px 20px calc(16px + env(safe-area-inset-bottom)) 44px;
+  background: var(--papier); border-top: 1px solid var(--ligne);
+  box-shadow: 0 -8px 16px -8px rgba(15,20,50,.12);
+}

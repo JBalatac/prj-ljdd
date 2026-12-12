@@ -55,7 +55,7 @@
         },
         "joueurs": {
           "$uid": {
-            ".write": "auth != null && ((auth.uid === $uid && (data.exists() || (root.child('parties/' + $code + '/phase').val() === 'attente' && root.child('parties/' + $code + '/joueurs').numChildren() < 10))) || (!newData.exists() && root.child('parties/' + $code + '/hote').val() === auth.uid))",
+            ".write": "auth != null && ((auth.uid === $uid && (data.exists() || (root.child('parties/' + $code + '/phase').val() === 'attente'))) || (!newData.exists() && root.child('parties/' + $code + '/hote').val() === auth.uid))",
             ".validate": "newData.hasChildren(['nom', 'arrivee', 'connecte'])",
             "nom": {
               ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20 && (!data.exists() || newData.val() === data.val())"
